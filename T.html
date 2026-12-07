@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loader Dashboard</title>
+  <link rel="stylesheet" href="S.css">
+</head>
+<body>
+  <section class="login-screen" id="loginScreen" aria-labelledby="loginTitle">
+    <div class="login-card">
+      <p class="eyebrow">Secure operations access</p>
+      <h1 id="loginTitle">Loading Bay Control</h1>
+      <p class="login-copy">Sign in to open the terminal dashboard.</p>
+      <form id="loginForm">
+        <label for="userRole">Role</label>
+        <select id="userRole" required>
+         <!-- <option value="operator">Operator</option>
+          <option value="supervisor">Supervisor</option>
+          <option value="administrator">Administrator</option> -->
+          <option value="viewer">Viewer</option>
+        </select>
+        <label for="userPassword">Password</label>
+        <div class="password-field">
+          <input id="userPassword" type="password" placeholder="Enter password" required>
+          <button class="password-toggle" id="passwordToggle" type="button" aria-label="Show password" aria-pressed="false"><span class="password-icon" aria-hidden="true"></span></button>
+        </div>
+        <button class="login-btn" type="submit">Sign in</button>
+        <p class="login-error" id="loginError" role="alert"></p>
+      </form>
+      <p class="demo-note">Prototype access: use the role name followed by <strong>123</strong>.</p>
+      
+    </div>
+  </section> 
+
+  <main class="control-screen">
+    <header class="top-tabbar">
+      <div class="topbar-title"><p class="eyebrow">Operations dashboard</p><h1>Live Dashboard</h1></div>
+      <div class="topbar-right">
+        <div class="company-logo" aria-label="NuVoCo, Shaping a new world"><span class="logo-ring ring-one"></span><span class="logo-ring ring-two"></span><span class="logo-name"><b>N</b><b class="logo-red">U</b><b class="logo-green logo-v">V</b><b>OCO</b><sup>®</sup></span><small>Shaping a new world</small></div>
+        <div class="header-actions"><div class="system-status"><span></span> System online</div><span class="role-badge" id="roleBadge"></span><button class="logout-btn export-btn" id="exportBtn" type="button">Export Excel</button><button class="logout-btn" id="logoutBtn" type="button">Log out</button></div>
+      </div>
+    </header>
+    <section class="dashboard" aria-label="Loading bay counters and truck tokens">
+      <div class="counter-panel">
+        <div class="panel-heading"><h2>Counter readings</h2><span>Shift 01</span></div>
+        <div class="table-wrap"><table class="counter-table">
+          <thead><tr><th>Counter No.</th><th>Counter Reading</th><th>Totalizer</th><th>Target</th></tr></thead>
+          <tbody id="counterBody">
+            
+            <tr><th>TLM-01</th><td>9040</td><td>0</td><td>9999</td></tr>
+            <tr><th>TLM-02</th><td>0</td><td>19973</td><td>100</td></tr>
+            <tr><th>TLM-03</th><td>0</td><td>17</td><td>640</td></tr>
+            <tr><th>TLM-04</th><td>783</td><td>7449</td><td>9999</td></tr>
+            <tr><th>TLM-05</th><td>162</td><td>50925</td><td>240</td></tr>
+            <tr><th>TLM-06</th><td>370</td><td>8499</td><td>420</td></tr>
+            <tr><th>TLM-07</th><td>700</td><td>0</td><td>700</td></tr>
+            <tr><th>TLM-08</th><td>1</td><td>0</td><td>860</td></tr>
+            <tr><th>TLM-09</th><td>964</td><td>20963</td><td>9999</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="status-rail" aria-label="Counter status"><span>R</span><span>Z</span><span>Z</span><span>R</span><span>R</span><span>R</span><span>R</span><span>S</span><span>R</span></div>
+      <div class="truck-panel">
+        <div class="panel-heading"><h2>Truck queue</h2><span id="queueCount">08 waiting</span></div>
+        <div class="table-wrap"><table class="truck-table">
+          <thead><tr><th>Truck No.</th><th>Token</th><th>Start</th><th>End</th></tr></thead>
+          <tbody id="truckBody">
+            <tr><td>MH 12 AB 3401</td><td>167298</td><td><button class="action-btn start">START</button></td><td><button class="action-btn end">END</button></td></tr><tr><td>MH 14 KT 7826</td><td></td><td><button class="action-btn start">START</button></td><td><button class="action-btn end">END</button></td></tr><tr><td>MH 04 PQ 1963</td><td></td><td><button class="action-btn start">START</button></td><td><button class="action-btn end">END</button></td></tr><tr><td>MH 12 RN 4587</td><td>166480</td><td><button class="action-btn start">START</button></td><td><button class="action-btn end">END</button></td></tr><tr><td>MH 43 BX 6219</td><td>167857</td><td><button class="action-btn start">START</button></td><td><button class="action-btn end">END</button></td></tr><tr><td>MH 15 DV 9034</td><td>167813</td><td><button class="action-btn start">START</button></td><td><button class="action-btn end">END</button></td></tr><tr><td>MH 09 GL 2758</td><td>167851</td><td><button class="action-btn start">START</button></td><td><button class="action-btn end">END</button></td></tr><tr><td>MH 46 CS 8142</td><td>167739</td><td><button class="action-btn start">START</button></td><td><button class="action-btn end">END</button></td></tr><tr><td>MH 12 VJ 5376</td><td>166924</td><td><button class="action-btn start">START</button></td><td><button class="action-btn end">END</button></td></tr>
+          </tbody>
+
+        </table></div>
+      </div>
+    </section>
+    <footer class="bottom-tabbar"><span>Last sync: <strong id="syncTime">--:--:--</strong></span><span>Terminal 04</span></footer>
+  </main>
+  <script src="P.js"></script>
+</body>
+</html>
